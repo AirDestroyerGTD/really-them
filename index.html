@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Got a text or email that says it is from your bank or a delivery company? Really Them? checks its links and requests in your browser, and asks the organisation itself whether it is really them.">
+    <title>Really Them? · Ask the sender's own site</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/checker-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#top">Really Them?</a>
+      <nav aria-label="Main navigation"><a href="#check">Check a message</a><a href="#directory">Who you can ask</a><a href="#guide">Already replied?</a><a href="#publish">For organisations</a><a href="#assistant">Assistant</a></nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="intro-heading">
+        <p class="eyebrow">Open agentic web · scam check</p>
+        <h1 id="intro-heading">A message says it's from your bank. Ask your bank.</h1>
+        <p id="intro-text">Paste a text, email or chat message. Really Them? shows where its links really go, what it asks you for and how it pressures you, right here in your browser. Then the assistant can ask the organisation's own website whether the link, number or sender is really theirs: no central registry, and the organisation never sees your message.</p>
+        <p id="demo-note" class="demo-note">The organisations you can ask today, Larkspur Bank and Swiftpost Parcels, are fictional demo sites on another origin. Any organisation can join by publishing its official channels with the kit described below.</p>
+      </section>
+
+      <section id="check" aria-labelledby="check-heading">
+        <h2 id="check-heading">Check a message</h2>
+        <form id="check-form" class="panel" novalidate>
+          <label for="message">The message you received</label>
+          <textarea id="message" name="message" maxlength="4000" required placeholder="Paste the whole message here"></textarea>
+          <label for="sender">Who it came from, as your phone or email shows it (optional)</label>
+          <input id="sender" name="sender" maxlength="200" autocomplete="off" spellcheck="false" placeholder="For example +1 555 0199, LARKSPUR or an email address">
+          <div class="form-actions">
+            <button id="check-button" type="submit">Check the message</button>
+            <button id="example-bank" class="secondary" type="button">Try a bank example</button>
+            <button id="example-parcel" class="secondary" type="button">Try a parcel example (Spanish)</button>
+          </div>
+          <p class="hint" id="privacy-note">This check runs in your browser and sends nothing. Only if you use the assistant are your messages sent to the AI provider you choose, and, after you agree on a card, a short question about the links and numbers goes to the organisation's site.</p>
+        </form>
+        <p id="check-status" class="visually-hidden" role="status"></p>
+        <div id="report" class="report" tabindex="-1" hidden>
+          <p id="report-level" class="level"></p>
+          <h3 id="reasons-heading">Why</h3>
+          <ul id="report-reasons"></ul>
+          <div id="report-claimed" class="claimed"></div>
+          <h3 id="links-heading">Where the links really go</h3>
+          <ul id="report-links" class="plain-list link-list"></ul>
+          <h3 id="contacts-heading">Numbers and addresses in the message</h3>
+          <ul id="report-contacts" class="plain-list"></ul>
+          <h3 id="advice-heading">What to do</h3>
+          <ul id="report-advice"></ul>
+        </div>
+      </section>
+
+      <section id="directory" aria-labelledby="directory-heading">
+        <h2 id="directory-heading">Organisations you can ask</h2>
+        <p>These organisations publish their official channels and an agent that answers "is this really you?" from that list. The assistant asks them only after you agree.</p>
+        <ul id="directory-list" class="directory-list"></ul>
+      </section>
+
+      <section id="guide" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">If you already replied, tapped or paid</h2>
+        <p>General first steps. Contact your bank or provider through a number or website you find yourself, never one from the message.</p>
+        <div id="guide-list" class="guide-list"></div>
+      </section>
+
+      <section id="publish" class="publish" aria-labelledby="publish-heading">
+        <h2 id="publish-heading">For organisations: let people ask you</h2>
+        <p id="publish-text">Publish one file, <code>official-channels.json</code> (format <code>official-channels/1</code>): your websites, phone numbers, text sender names, email domains, and what you ask for and never ask for. The open-source kit turns it into a page and an agent that any open agentic website can ask, under the <a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md">Open Agentic Web</a> spec. Your agent answers only from your list, and runs in the asking visitor's browser. Then open a pull request to add your network to this page.</p>
+        <p><a id="source-link" href="https://github.com/AirDestroyerGTD/really-them">Source code, the format and the kit</a></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Really Them?</h2>
+        <p>Paste a message, or ask about a link, number or sender. The assistant checks it and, if the message claims to be from an organisation listed above, asks that organisation's own site after you agree on a card.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not paste passwords, codes or card numbers. Nothing here is final proof: when in doubt, contact the organisation yourself.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Really Them? is an open-source entry to the Open Agentic Web Challenge. It never says a message is safe: only the organisation can confirm, and you can always contact it yourself.</footer>
+  </body>
+</html>

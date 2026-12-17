@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "really_them",
+      "front_man": "really_them_assistant",
+      "aliases": [
+        "really_them",
+        "really_them_assistant"
+      ],
+      "url": "really_them"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
