@@ -1,0 +1,12 @@
+{
+  "id": "larkspur",
+  "network": "larkspur_bank",
+  "front": "larkspur_assistant",
+  "kind": "bank",
+  "theme": "#1d4e6f",
+  "sample": {
+    "fakeLink": "larkspur-secure.co",
+    "sender": "LARKSPUR",
+    "ask": "unlock my account through a link"
+  }
+}

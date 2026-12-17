@@ -1,0 +1,77 @@
+{
+  "brand": "{{ORG_NAME}} Assistant",
+  "networks": [
+    {
+      "name": "{{NETWORK}}",
+      "front_man": "{{FRONT}}",
+      "hocon": "./{{NETWORK}}.network.json",
+      "description": "Ask {{ORG_NAME}} whether a link, phone number, text sender or email is really one of its official channels, what it never asks for, and how to reach it safely.",
+      "tags": [
+        "agentified-website",
+        "official-channels",
+        "scam-check"
+      ],
+      "sample_queries": []
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Other sites may call this network; its bridge shares two read-only actions over published facts with every site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "{{NETWORK}}",
+    "front_man": "{{FRONT}}",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "{{THEME}}"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "{{NETWORK}}",
+        "front_man": "{{FRONT}}",
+        "aliases": [
+          "{{NETWORK}}",
+          "{{FRONT}}"
+        ],
+        "url": "{{NETWORK}}"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "official_channels": {
+    "format": "official-channels/1",
+    "url": "./official-channels.json"
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_official_channels",
+      "check_contact"
+    ]
+  }
+}

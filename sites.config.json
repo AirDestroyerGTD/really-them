@@ -1,0 +1,20 @@
+{
+  "skill": "../agentic-web-ref/skills/agentify-website",
+  "source": "https://github.com/AirDestroyerGTD/really-them",
+  "envs": {
+    "local": {
+      "checker": "http://127.0.0.1:8080/",
+      "orgs": {
+        "larkspur": "http://localhost:8081/",
+        "swiftpost": "http://[::1]:8083/"
+      }
+    },
+    "prod": {
+      "checker": "https://airdestroyergtd.github.io/really-them/",
+      "orgs": {
+        "larkspur": "https://rawcdn.githack.com/AirDestroyerGTD/really-them-orgs/v1/larkspur/",
+        "swiftpost": "https://rawcdn.githack.com/AirDestroyerGTD/really-them-orgs/v1/swiftpost/"
+      }
+    }
+  }
+}

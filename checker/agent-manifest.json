@@ -1,0 +1,74 @@
+{
+  "brand": "Really Them? Assistant",
+  "networks": [
+    {
+      "name": "really_them",
+      "front_man": "really_them_assistant",
+      "hocon": "./really_them.network.json",
+      "description": "Check a suspicious text, email or chat message: where its links really go, what it asks for, and, after you agree, whether the organisation it claims to be from says it is really them.",
+      "tags": [
+        "agentified-website",
+        "scam-check",
+        "official-channels"
+      ],
+      "sample_queries": []
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the organisation sites in allowed_peers, after the visitor agrees on a card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "really_them",
+    "front_man": "really_them_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4e6f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "really_them",
+        "front_man": "really_them_assistant",
+        "aliases": [
+          "really_them",
+          "really_them_assistant"
+        ],
+        "url": "really_them"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_message",
+      "show_check",
+      "get_safety_guide"
+    ]
+  }
+}

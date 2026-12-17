@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How to recognise {{ORG_NAME}}: the only websites, phone numbers, text senders and email addresses it uses, and what it never asks for.">
+    <title>{{ORG_NAME}} · Is it really us?</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/json" href="official-channels.json" title="Official channels (official-channels/1)">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/org-page.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand" id="org-brand">{{ORG_NAME}}</span>
+      <nav aria-label="Main navigation"><a href="#channels">Our channels</a><a href="#requests">What we ask</a><a href="#check">Check a contact</a><a href="#assistant">Ask us</a></nav>
+    </header>
+    <main>
+      <p id="demo-note" class="demo-note">{{ORG_ABOUT}}</p>
+      <section class="intro" aria-labelledby="intro-heading">
+        <p class="eyebrow">{{ORG_KIND}} · official channels</p>
+        <h1 id="intro-heading">Is it really us?</h1>
+        <p id="intro-text">Scammers pretend to be {{ORG_NAME}}. These are the only websites, phone numbers, text senders and email addresses we use. If something is not on this page, it is not us.</p>
+        <p class="updated">List updated <time id="updated"></time>.</p>
+      </section>
+
+      <section id="channels" aria-labelledby="channels-heading">
+        <h2 id="channels-heading">Our official channels</h2>
+        <div class="channel-grid">
+          <div class="channel-card">
+            <h3 id="websites-heading">Websites</h3>
+            <ul id="list-websites" aria-labelledby="websites-heading"></ul>
+          </div>
+          <div class="channel-card">
+            <h3 id="phones-heading">Phone numbers</h3>
+            <ul id="list-phones" aria-labelledby="phones-heading"></ul>
+          </div>
+          <div class="channel-card">
+            <h3 id="senders-heading">Text messages come from</h3>
+            <ul id="list-senders" aria-labelledby="senders-heading"></ul>
+          </div>
+          <div class="channel-card">
+            <h3 id="emails-heading">Emails come from</h3>
+            <ul id="list-emails" aria-labelledby="emails-heading"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="requests" aria-labelledby="requests-heading">
+        <h2 id="requests-heading">What we ask for, and what we never ask for</h2>
+        <ul id="list-requests" class="request-list"></ul>
+      </section>
+
+      <section id="check" class="check" aria-labelledby="check-heading">
+        <h2 id="check-heading">Check a link, number or sender</h2>
+        <p>Paste one thing from a message you received. We compare it with the list above, in your browser.</p>
+        <form id="check-form" novalidate>
+          <label for="check-kind">What is it?</label>
+          <select id="check-kind" name="kind">
+            <option value="link">A link or website</option>
+            <option value="phone">A phone number</option>
+            <option value="sender">A text message sender name</option>
+            <option value="email">An email address</option>
+          </select>
+          <label for="check-value">Paste it here</label>
+          <input id="check-value" name="value" maxlength="300" autocomplete="off" spellcheck="false" required>
+          <button id="check-button" type="submit">Check it</button>
+        </form>
+        <div id="check-result" class="check-result" role="status" aria-live="polite"></div>
+      </section>
+
+      <section id="report" aria-labelledby="report-heading">
+        <h2 id="report-heading">If you got a message that is not from us</h2>
+        <p id="report-how"></p>
+      </section>
+
+      <section id="publish" class="publish" aria-labelledby="publish-heading">
+        <h2 id="publish-heading">For other sites and assistants</h2>
+        <p id="publish-text">This list is published as <a id="channels-file" href="official-channels.json">official-channels.json</a> (format official-channels/1), and our assistant below can be asked by other open agentic websites, such as <a id="checker-link" href="{{CHECKER_URL}}">Really Them?</a>, on their visitors' behalf. It answers only from this list.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask {{ORG_NAME}}</h2>
+        <p>Ask whether a link, number, text sender or email is really ours, what we never ask for, or how to reach us safely.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Do not paste passwords, codes or card numbers.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer id="footer">{{ORG_NAME}} is a fictional organisation made up for a demo of the open agentic web. Built with the official-channels kit from <a href="{{SOURCE_URL}}">Really Them?</a>.</footer>
+  </body>
+</html>

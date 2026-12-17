@@ -1,0 +1,44 @@
+{
+  "format": "official-channels/1",
+  "organisation": {
+    "name": "Larkspur Bank",
+    "aliases": ["Larkspur"],
+    "kind": "bank",
+    "fictional": true,
+    "about": "A fictional bank, made up to show how an organisation can publish its official channels. It is not a real bank."
+  },
+  "updated": "2026-12-15",
+  "domains": [
+    { "domain": "larkspurbank.example", "use": "Our website and online banking." },
+    { "domain": "lspr.example", "use": "Our short links. Our texts only ever link here, and only to pages that need no login." }
+  ],
+  "phone_numbers": [
+    { "number": "+1 555 0142", "use": "Customer service, open 24 hours.", "contacts_you": false },
+    { "number": "+1 555 0143", "use": "Fraud team.", "contacts_you": true }
+  ],
+  "sms_senders": [
+    { "id": "LARKSPUR", "use": "Our text messages: payment alerts and codes for logins you start yourself." },
+    { "id": "52775", "use": "Our short code for the same text messages." }
+  ],
+  "email_domains": [
+    { "domain": "larkspurbank.example", "use": "Emails from our staff and statements." },
+    { "domain": "alerts.larkspurbank.example", "use": "Automatic account alerts." }
+  ],
+  "requests": [
+    { "kind": "one_time_code", "we_ask": "never", "policy": "We never ask you to tell anyone a one-time code, not even our staff. A code is only for a login or payment you started yourself." },
+    { "kind": "pin", "we_ask": "never", "policy": "We never ask for your PIN, by message, phone or in person." },
+    { "kind": "password", "we_ask": "never", "policy": "We never ask for your online banking password. Only type it on larkspurbank.example or in our app." },
+    { "kind": "card_number", "we_ask": "never", "policy": "We never ask for your full card number or the security code on the back." },
+    { "kind": "transfer_to_safe_account", "we_ask": "never", "policy": "We never ask you to move money to a 'safe' or 'holding' account. That is always a scam." },
+    { "kind": "pay_fee_by_link", "we_ask": "never", "policy": "We never ask you to pay a fee through a link in a message." },
+    { "kind": "gift_cards", "we_ask": "never", "policy": "We never ask for payment in gift cards." },
+    { "kind": "crypto", "we_ask": "never", "policy": "We never ask you to buy or send cryptocurrency." },
+    { "kind": "remote_access_app", "we_ask": "never", "policy": "We never ask you to install an app that lets someone see or control your screen." },
+    { "kind": "personal_id", "we_ask": "only_if", "policy": "Only when you call us yourself on +1 555 0142 or visit a branch. Never by text or email." },
+    { "kind": "update_details_by_link", "we_ask": "never", "policy": "We never send links to update your details or unlock your account. Log in on larkspurbank.example or in our app instead." },
+    { "kind": "call_back_number", "we_ask": "only_if", "policy": "Only to the numbers on this list. Hang up and call +1 555 0142 yourself if in doubt." }
+  ],
+  "report": {
+    "how": "Do not reply. Call our fraud team on +1 555 0143, then delete the message. If you shared a code, password or card details, call us at once."
+  }
+}

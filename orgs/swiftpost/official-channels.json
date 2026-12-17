@@ -1,0 +1,40 @@
+{
+  "format": "official-channels/1",
+  "organisation": {
+    "name": "Swiftpost Parcels",
+    "aliases": ["Swiftpost", "Swift Post"],
+    "kind": "parcel delivery",
+    "fictional": true,
+    "about": "A fictional parcel delivery company, made up to show how an organisation can publish its official channels. It is not a real company."
+  },
+  "updated": "2026-12-12",
+  "domains": [
+    { "domain": "swiftpost.example", "use": "Our website, parcel tracking and payment of import duties." }
+  ],
+  "phone_numbers": [
+    { "number": "+1 555 0170", "use": "Customer support, weekdays 8 am to 8 pm.", "contacts_you": false }
+  ],
+  "sms_senders": [
+    { "id": "SWIFTPOST", "use": "Delivery updates with a tracking link to swiftpost.example." }
+  ],
+  "email_domains": [
+    { "domain": "notify.swiftpost.example", "use": "Delivery updates and receipts." }
+  ],
+  "requests": [
+    { "kind": "pay_fee_by_link", "we_ask": "only_if", "policy": "Only import duties on parcels from abroad, and the link always goes to swiftpost.example/pay. We never charge a redelivery, address or 'release' fee." },
+    { "kind": "one_time_code", "we_ask": "only_if", "policy": "Only the 4-digit delivery code, and only to the driver at your door. Never by phone, text or on a website." },
+    { "kind": "card_number", "we_ask": "only_if", "policy": "Only on swiftpost.example/pay when you pay import duties. Never by text, email or phone." },
+    { "kind": "pin", "we_ask": "never", "policy": "We never ask for a PIN." },
+    { "kind": "password", "we_ask": "never", "policy": "We never ask for a password by message or phone." },
+    { "kind": "transfer_to_safe_account", "we_ask": "never", "policy": "We never ask you to move money." },
+    { "kind": "gift_cards", "we_ask": "never", "policy": "We never take payment in gift cards." },
+    { "kind": "crypto", "we_ask": "never", "policy": "We never take payment in cryptocurrency." },
+    { "kind": "remote_access_app", "we_ask": "never", "policy": "We never ask you to install any app other than ours from the official app stores." },
+    { "kind": "personal_id", "we_ask": "never", "policy": "We never ask for ID numbers by message. The driver may check a photo ID at the door for parcels that need a signature." },
+    { "kind": "update_details_by_link", "we_ask": "never", "policy": "We never text links to 'confirm' or 'update' your address. Change delivery options on your tracking page at swiftpost.example." },
+    { "kind": "call_back_number", "we_ask": "never", "policy": "We never ask you to call a number in a text. Our only number is +1 555 0170." }
+  ],
+  "report": {
+    "how": "Do not tap the link or reply. Forward the text to your phone carrier's spam number, then delete it. If you paid, call your bank at once."
+  }
+}

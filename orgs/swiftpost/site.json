@@ -1,0 +1,12 @@
+{
+  "id": "swiftpost",
+  "network": "swiftpost_parcels",
+  "front": "swiftpost_assistant",
+  "kind": "parcel delivery company",
+  "theme": "#8a3b12",
+  "sample": {
+    "fakeLink": "swiftpost-redelivery.top",
+    "sender": "+1 555 0177",
+    "ask": "pay a 1.99 redelivery fee"
+  }
+}

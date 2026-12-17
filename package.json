@@ -1,0 +1,12 @@
+{
+  "name": "really-them",
+  "version": "1.0.0",
+  "description": "An open agentic website that checks suspicious messages and asks the claimed sender's own site whether it is really them.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node tools/build.mjs local",
+    "build:prod": "node tools/build.mjs prod"
+  }
+}
