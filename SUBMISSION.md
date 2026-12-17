@@ -9,7 +9,8 @@ Deadline: **11 January 2027, 8:00 am PST** (13:00 GMT-3). https://cognizant-agen
 - **Site URL:** https://airdestroyergtd.github.io/really-them/
 - **Network JSON:** https://airdestroyergtd.github.io/really-them/really_them.network.json
 - **Manifest:** https://airdestroyergtd.github.io/really-them/agent-manifest.json
-- **Partner sites:** Larkspur Bank and Swiftpost Parcels (fictional), on rawcdn.githack.com
+- **Partner sites:** Larkspur Bank https://rawcdn.githack.com/AirDestroyerGTD/really-them-orgs/v1/larkspur/ and Swiftpost Parcels https://rawcdn.githack.com/AirDestroyerGTD/really-them-orgs/v1/swiftpost/ (fictional)
+- **Stage 1 check:** the published checker passes `conformance/check_site.mjs` (run 2026-12-17)
 - **Code:** https://github.com/AirDestroyerGTD/really-them
 - **Built with:** JavaScript, HTML, CSS, Neuro SAN HOCON, nsdeploy browser runtime, Otari, GitHub Pages
 

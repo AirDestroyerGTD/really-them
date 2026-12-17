@@ -2,6 +2,13 @@
 
 **A message says it's from your bank. Ask your bank.**
 
+**Live:** https://airdestroyergtd.github.io/really-them/ · demo organisations:
+[Larkspur Bank](https://rawcdn.githack.com/AirDestroyerGTD/really-them-orgs/v1/larkspur/) and
+[Swiftpost Parcels](https://rawcdn.githack.com/AirDestroyerGTD/really-them-orgs/v1/swiftpost/)
+(served from [really-them-orgs](https://github.com/AirDestroyerGTD/really-them-orgs) at tag `v1`
+through githack, a different origin from the checker; githack shows a one-time "Open the page"
+notice before a page you open directly, but not inside the frames the partner calls use).
+
 Really Them? is an open agentic website for the most common scam on the web: a text, email or
 chat message that pretends to come from a bank, a parcel company or a government office.
 
@@ -87,6 +94,12 @@ node ../agentic-web-ref/skills/agentify-website/scripts/serve_site.mjs dist/loca
 ```
 
 Then open http://127.0.0.1:8080/. Three different origins, like three different websites.
+
+All three sites pass the Stage 1 conformance check (`node conformance/check_site.mjs <url>`,
+with `--local-site` for local addresses). The published checker passes it at its public address.
+The build warns that `partner_rules` differs from the template on purpose: the template forbids
+phone numbers in a partner request, but here the request must carry the numbers from the scam
+message (never the visitor's own).
 
 ## Privacy
 
